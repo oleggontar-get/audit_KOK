@@ -1,0 +1,1095 @@
+
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Визит ТШП в КОК — чек-лист</title>
+<meta name="description" content="Чек-лист визита ТШП в КОК: 40 пунктов, отметки Да / Нет / Н/А, комментарии и отправка отчёта на почту.">
+<style>
+  :root{
+    --bg:#eef1f5;
+    --card:#ffffff;
+    --ink:#0f172a;
+    --muted:#64748b;
+    --line:#e2e8f0;
+    --accent:#0f766e;
+    --accent-soft:#e6f4f1;
+    --yes:#166534; --yes-bg:#dcfce7; --yes-line:#86efac;
+    --no:#b91c1c;  --no-bg:#fee2e2;  --no-line:#fca5a5;
+    --na:#475569;  --na-bg:#e2e8f0;  --na-line:#cbd5e1;
+    --warn:#b45309;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;padding:0 0 48px;background:var(--bg);color:var(--ink);
+    font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 16px}
+  h1,h2,h3{margin:0;font-weight:700}
+  button{font:inherit}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+  /* ---------- Шапка ---------- */
+  .top{
+    position:sticky;top:0;z-index:30;color:#fff;
+    background:linear-gradient(135deg,#0b3d3a 0%,#0f766e 55%,#0e7490 100%);
+    box-shadow:0 6px 20px rgba(15,23,42,.20);
+  }
+  .top-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px 8px;max-width:920px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .logo{
+    width:44px;height:44px;flex:0 0 auto;border-radius:12px;background:#fff;color:var(--accent);
+    display:grid;place-items:center;font-weight:800;font-size:13px;letter-spacing:.4px;
+  }
+  .brand h1{font-size:17px;line-height:1.2}
+  .sub{margin:2px 0 0;font-size:12px;color:rgba(255,255,255,.78)}
+  .score{text-align:right;flex:0 0 auto}
+  .score b{display:block;font-size:23px;line-height:1;font-variant-numeric:tabular-nums}
+  .score small{display:block;font-size:10.5px;letter-spacing:.2px;color:rgba(255,255,255,.75);margin-top:3px}
+  .bar{height:5px;background:rgba(255,255,255,.18)}
+  .bar i{display:block;height:100%;width:0;background:#5eead4;transition:width .25s ease}
+  .tally{display:flex;flex-wrap:wrap;gap:6px;padding:8px 16px 10px;font-size:12px;max-width:920px;margin:0 auto}
+  .chip{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.13);white-space:nowrap}
+  .chip i{width:8px;height:8px;border-radius:50%;display:block;flex:0 0 auto}
+  .chip.yes i{background:#4ade80}
+  .chip.no i{background:#f87171}
+  .chip.na i{background:#cbd5e1}
+  .chip.blank i{background:#fbbf24}
+
+  /* ---------- Карточки ---------- */
+  main{padding-top:16px}
+  .card{background:var(--card);border-radius:16px;box-shadow:0 1px 2px rgba(15,23,42,.06),0 6px 18px rgba(15,23,42,.05);padding:16px 18px;margin-bottom:14px}
+  .sec-head{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+  .sec-num{
+    flex:0 0 auto;min-width:28px;height:28px;padding:0 7px;border-radius:9px;background:var(--accent-soft);color:var(--accent);
+    display:inline-grid;place-items:center;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;
+  }
+  .sec-head h2{font-size:16.5px;line-height:1.25;flex:1 1 auto}
+  .sec-stat{flex:0 0 auto;font-size:12px;font-weight:600;color:var(--muted);background:#f1f5f9;border-radius:999px;padding:3px 9px;white-space:nowrap}
+  .sec-stat.good{color:var(--yes);background:var(--yes-bg)}
+  .sec-stat.bad{color:var(--no);background:var(--no-bg)}
+
+  /* ---------- Навигация по разделам ---------- */
+  .secnav-wrap{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+  .secnav-label{flex:0 0 auto;font-size:11.5px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:#94a3b8}
+  .secnav{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 6px;margin:0;flex:1 1 auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .secnav::-webkit-scrollbar{display:none}
+  .secnav button{
+    flex:0 0 auto;width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:#fff;color:var(--muted);
+    font-size:14px;font-weight:700;cursor:pointer;position:relative;transition:background .15s,color .15s,border-color .15s;
+  }
+  .secnav button:hover{border-color:#94a3b8;color:var(--ink)}
+  .secnav button.done{background:var(--yes-bg);border-color:var(--yes-line);color:var(--yes)}
+  .secnav button.fail{background:var(--no-bg);border-color:var(--no-line);color:var(--no)}
+  .secnav button.fail::after{content:"";position:absolute;right:-3px;top:-3px;width:9px;height:9px;border-radius:50%;background:var(--no);border:2px solid #fff}
+  .card.sec{scroll-margin-top:132px}
+
+  /* ---------- Пункт ---------- */
+  .item{padding:13px 0;border-top:1px solid var(--line)}
+  .sec-head + .item{border-top:0;padding-top:6px}
+  .item-text{display:flex;gap:9px;align-items:flex-start}
+  .num{
+    flex:0 0 auto;margin-top:2px;font-size:11.5px;font-weight:800;color:var(--accent);background:var(--accent-soft);
+    border-radius:6px;padding:1px 5px;font-variant-numeric:tabular-nums;
+  }
+  .txt{font-size:15px;line-height:1.45}
+  .item[data-v="no"] .num{background:var(--no-bg);color:var(--no)}
+  .item[data-v="na"] .num{background:var(--na-bg);color:var(--na)}
+  .item[data-v="no"]{background:linear-gradient(90deg,rgba(254,226,226,.55),rgba(254,226,226,0) 55%)}
+
+  .row2{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:9px;padding-left:0}
+  .choices{display:flex;gap:6px;flex:1 1 auto;min-width:0}
+  .ch{
+    position:relative;display:inline-flex;align-items:center;justify-content:center;
+    flex:0 1 92px;min-height:38px;padding:0 10px;border:1px solid var(--line);border-radius:10px;
+    background:#fff;color:var(--muted);font-size:14px;font-weight:600;cursor:pointer;
+    user-select:none;-webkit-tap-highlight-color:transparent;transition:background .15s,border-color .15s,color .15s,transform .08s;
+  }
+  .ch input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+  .ch:hover{border-color:#cbd5e1}
+  .ch:active{transform:scale(.98)}
+  .ch:focus-within{outline:3px solid rgba(15,118,110,.35);outline-offset:2px}
+  .ch.yes.on{background:var(--yes-bg);border-color:var(--yes-line);color:var(--yes)}
+  .ch.no.on{background:var(--no-bg);border-color:var(--no-line);color:var(--no)}
+  .ch.na.on{background:var(--na-bg);border-color:var(--na-line);color:var(--na)}
+  .cmt-btn{
+    margin-left:auto;border:0;background:none;color:var(--muted);font-size:12.5px;cursor:pointer;
+    padding:6px 2px;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;
+  }
+  .cmt-btn.has{color:var(--warn);font-weight:600}
+  .cmt{margin-top:8px;padding-left:0}
+  .cmt textarea{
+    width:100%;min-height:60px;resize:vertical;border:1px solid var(--line);border-radius:10px;
+    padding:9px 11px;font:inherit;font-size:14px;color:var(--ink);background:#fbfdff;
+  }
+  .cmt textarea:focus{outline:2px solid rgba(15,118,110,.35);border-color:#99f6e4;background:#fff}
+
+  /* ---------- Данные визита ---------- */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .fld{display:block}
+  .fld>span{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:5px}
+  .fld input,.fld select,.fld textarea{
+    width:100%;border:1px solid var(--line);border-radius:10px;background:#fbfdff;color:var(--ink);
+    padding:10px 12px;font:inherit;font-size:15px;
+  }
+  .fld input:focus,.fld select:focus,.fld textarea:focus{outline:2px solid rgba(15,118,110,.35);border-color:#99f6e4;background:#fff}
+  .fld textarea{resize:vertical;min-height:64px}
+  .span2{grid-column:1 / -1}
+  .meta-hint{font-size:12px;color:var(--muted);margin:10px 0 0}
+
+  /* ---------- Замечания ---------- */
+  .fail-list{margin:12px 0 0;padding:0;list-style:none}
+  .fail-list li{border-left:3px solid var(--no-line);background:#fff7f7;border-radius:0 10px 10px 0;padding:9px 12px;margin-bottom:8px;font-size:14.5px}
+  .fail-list b{color:var(--no);margin-right:4px}
+  .cmt-view{margin-top:5px;font-size:13.5px;color:#7f1d1d;background:#fee2e2;border-radius:7px;padding:5px 8px}
+  .ok-line{margin:12px 0 0;font-size:14px;color:var(--yes);font-weight:600}
+  .meta-line{margin:10px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6}
+
+  /* ---------- Отправка ---------- */
+  .send .hint{font-size:13px;color:var(--muted);margin:8px 0 0}
+  .actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+  .btn{
+    border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:11px;
+    padding:12px 16px;font-size:15px;font-weight:600;cursor:pointer;min-height:46px;
+    transition:transform .08s,box-shadow .15s,background .15s;
+  }
+  .btn:active{transform:scale(.99)}
+  .btn.primary{
+    background:linear-gradient(135deg,#0f766e,#0e7490);border-color:transparent;color:#fff;flex:1 1 220px;
+    box-shadow:0 6px 16px rgba(15,118,110,.28);
+  }
+  .btn.primary:hover{box-shadow:0 8px 20px rgba(15,118,110,.34)}
+  .btn.ghost{background:#f8fafc}
+  .btn.danger{color:var(--no);border-color:#fecaca;background:#fff5f5}
+  #outWrap{margin-top:12px}
+  #out{width:100%;min-height:200px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#fbfdff;color:#334155}
+  .status{margin:12px 0 0;font-size:14px;font-weight:600;min-height:0}
+  .status.ok{color:var(--yes)}
+  .status.warn{color:var(--warn)}
+  #savedNote{font-size:12px;color:var(--muted);margin:12px 0 0}
+
+  footer{max-width:920px;margin:0 auto;padding:6px 16px 0;font-size:12px;color:#94a3b8;text-align:center}
+
+  /* ---------- Тост ---------- */
+  #toast{
+    position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);z-index:60;
+    background:#0f172a;color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;font-weight:600;
+    box-shadow:0 10px 30px rgba(15,23,42,.3);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
+    max-width:calc(100% - 32px);text-align:center;
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:560px){
+    .brand h1{font-size:15.5px}
+    .sub{font-size:11.5px}
+    .score b{font-size:20px}
+    .logo{width:40px;height:40px}
+    .card{padding:14px 14px}
+    .txt{font-size:14.5px}
+    .grid2{grid-template-columns:1fr}
+    .ch{flex:1 1 0;min-height:42px}
+    .cmt-btn{margin-left:0}
+    .row2{gap:8px}
+  }
+
+  @page{size:A4;margin:12mm}
+  @media print{
+    body{background:#fff;padding:0;font-size:12.5px}
+    .top{position:static;background:#fff;color:#0f172a;box-shadow:none;border-bottom:2px solid #0f172a;border-radius:0}
+    .top-inner{padding:0 0 4px;max-width:none}
+    .brand h1,.score small,.sub,.score b{color:#0f172a}
+    .logo{background:#0f766e;color:#fff}
+    .score b{font-size:20px}
+    .tally{padding:6px 0 2px;max-width:none}
+    .chip{background:#eef2f7;color:#0f172a;border:1px solid #cbd5e1}
+    .bar{display:none}
+    .no-print,.send,.cmt-btn,#toast,footer,#savedNote{display:none!important}
+    .wrap{max-width:none;padding:0}
+    .card{box-shadow:none;border:1px solid #cbd5e1;border-radius:8px;break-inside:auto;padding:10px 12px;margin-bottom:9px}
+    .item{break-inside:avoid;padding:7px 0}
+    .sec-head + .item{padding-top:4px}
+    .row2{margin-top:5px}
+    .ch{min-height:24px;padding:0 10px;min-width:52px;font-size:11.5px;border-radius:7px}
+    .cmt{margin-top:4px}
+    .cmt textarea{min-height:0;border:1px dashed #cbd5e1;background:#fff;padding:5px 8px;font-size:11.5px}
+    .txt{font-size:12px}
+    .fld input,.fld textarea{border:1px solid #cbd5e1}
+    .fail-list li{font-size:11.5px;margin-bottom:5px;padding:6px 9px}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <div class="logo">КОК</div>
+      <div>
+        <h1>Визит ТШП в КОК</h1>
+        <p class="sub" id="subline">Чек-лист оценки точки</p>
+      </div>
+    </div>
+    <div class="score">
+      <b id="scoreVal">—</b>
+      <small>соответствие</small>
+    </div>
+  </div>
+  <div class="bar"><i id="barFill"></i></div>
+  <div class="tally">
+    <span class="chip yes"><i></i>Да <b id="chipYes">0</b></span>
+    <span class="chip no"><i></i>Нет <b id="chipNo">0</b></span>
+    <span class="chip na"><i></i>Н/А <b id="chipNa">0</b></span>
+    <span class="chip blank"><i></i>Без ответа <b id="chipBlank">0</b></span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="card meta">
+    <div class="sec-head">
+      <span class="sec-num">i</span>
+      <h2>Данные визита</h2>
+    </div>
+    <div class="grid2">
+      <label class="fld span2">
+        <span>Точка (номер / адрес)</span>
+        <input id="m-point" type="text" placeholder="Например: КОК-12, ул. Ленина, 5" autocomplete="off">
+      </label>
+      <div class="duo span2">
+        <label class="fld">
+          <span>Дата</span>
+          <input id="m-date" type="date">
+        </label>
+        <label class="fld">
+          <span>Время</span>
+          <input id="m-time" type="time">
+        </label>
+      </div>
+      <label class="fld">
+        <span>ТШП (проверяющий)</span>
+        <input id="m-tsp" type="text" placeholder="ФИО" autocomplete="name">
+      </label>
+      <label class="fld">
+        <span>Повар / менеджер точки</span>
+        <input id="m-staff" type="text" placeholder="ФИО" autocomplete="off">
+      </label>
+      <label class="fld span2">
+        <span>Общий комментарий</span>
+        <textarea id="m-comment" rows="2" placeholder="Выводы, договорённости, сроки устранения замечаний"></textarea>
+      </label>
+    </div>
+    <p class="meta-hint">40 пунктов · 9 разделов · черновик сохраняется автоматически в этом браузере</p>
+  </section>
+
+  <div class="secnav-wrap no-print">
+    <span class="secnav-label">Разделы</span>
+    <nav class="secnav" id="secnav" aria-label="Перейти к разделу"></nav>
+  </div>
+
+  <div id="sections"></div>
+
+  <section class="card issues">
+    <div class="sec-head">
+      <span class="sec-num" style="background:#fee2e2;color:#b91c1c">!</span>
+      <h2>Замечания</h2>
+      <span class="sec-stat" id="issueCount">—</span>
+    </div>
+    <div id="issues"></div>
+  </section>
+
+  <section class="card send no-print">
+    <div class="sec-head">
+      <span class="sec-num">→</span>
+      <h2>Отправить чек-лист</h2>
+    </div>
+    <p class="hint">Выберите, куда отправить: почта, буфер обмена, файл или печать. Данные никуда не уходят, пока вы не нажмёте кнопку.</p>
+
+    <div class="grid2">
+      <label class="fld" id="toWrap">
+        <span>Кому (почта)</span>
+        <input id="to" type="text" list="toList" placeholder="name@company.ru" autocomplete="email" inputmode="email" spellcheck="false" title="Можно несколько адресов через запятую">
+        <datalist id="toList"></datalist>
+      </label>
+      <label class="fld">
+        <span>Куда отправить</span>
+        <select id="dest">
+          <option value="mail">Почта — открыть почтовый клиент</option>
+          <option value="copy">Скопировать текст отчёта</option>
+          <option value="download">Скачать файл (.md)</option>
+          <option value="print">Печать / сохранить в PDF</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="actions">
+      <button type="button" id="sendBtn" class="btn primary">Отправить на почту</button>
+      <button type="button" id="showBtn" class="btn ghost">Показать текст</button>
+      <button type="button" id="resetBtn" class="btn ghost danger">Очистить</button>
+    </div>
+
+    <p class="hint" id="sendHint"></p>
+    <div id="outWrap" hidden>
+      <textarea id="out" readonly spellcheck="false" aria-label="Текст отчёта"></textarea>
+    </div>
+    <p class="status" id="sendStatus" role="status" aria-live="polite"></p>
+    <p id="savedNote"></p>
+  </section>
+
+</main>
+
+<footer>Чек-лист «Визит ТШП в КОК» · v1.0 · работает офлайн после загрузки страницы</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div class="wrap"><p style="background:#fee2e2;padding:12px;border-radius:10px">Для работы чек-листа нужен JavaScript — включите его в настройках браузера.</p></div>
+</noscript>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ===================== НАСТРОЙКИ ===================== */
+  const CONFIG = {
+    title: 'Визит ТШП в КОК',
+    version: '1.0',
+    // Адреса получателей по умолчанию (появятся в подсказке поля «Кому»):
+    recipients: [],
+    // Необязательно: URL FormSubmit / Formspree для прямой отправки без почтового клиента.
+    // Пример: 'https://formsubmit.co/ajax/quality@company.ru'
+    endpoint: ''
+  };
+
+  /* ===================== ПУНКТЫ ЧЕК-ЛИСТА ===================== */
+  const SECTIONS = [
+    {
+      n: '1', title: 'Внешний вид сотрудников',
+      items: [
+        { id: '1.1', text: 'Все повара соблюдают стандарты внешнего вида: униформа чистая, опрятная и соответствует корпоративным стандартам, отсутствуют украшения (кольца, серьги, браслеты, часы), у девушек не накрашены ногти' },
+        { id: '1.2', text: 'Головной убор присутствует у каждого сотрудника в течение всей смены' }
+      ]
+    },
+    {
+      n: '2', title: 'Санитария и гигиена',
+      items: [
+        { id: '2.1', text: 'Крупное оборудование (холодильники, рисоварки, саламандры, печи, тестомесы, вытяжки, грили) чистое и находится в исправном состоянии' },
+        { id: '2.2', text: 'Инвентарь (ножи, доски, тёрки) чистый, исправный и не имеет повреждений, сколов' },
+        { id: '2.3', text: 'Посуда, упаковка и расходные материалы хранятся по стандартам: контейнеры перевернуты, кондитерские мешки, ножи, микросидн, доски, циновки размечены согласно регламенту, расходные материалы и упаковка хранятся раздельно, не пересекаются с продуктами' },
+        { id: '2.4', text: 'Сотрудники моют руки согласно правилам мытья рук и утверждёнными средствами, все раковины укомплектованы, используют перчатки при работе с продуктом, перчатки не порваны' },
+        { id: '2.5', text: 'У поваров присутствуют теоретические знания по стандартам санитарии: подготовка дез. раствора, мытьё рук, дезинфекция поверхностей' },
+        { id: '2.6', text: 'Актуальные инструкции по цветовой кодировке досок, мытью рук и срокам годности размещены на видных местах и доступны сотрудникам' },
+        { id: '2.7', text: 'ЛМК всех сотрудников в наличии, даты актуальны, есть паспорта и договор с интерстафф, камеры видеонаблюдения включены в розетки и функционируют' },
+        { id: '2.8', text: 'Все продукты и инвентарь хранятся на высоте не менее 15 см от пола' },
+        { id: '2.9', text: 'В зоне КОК отсутствует транспортировочная тара' }
+      ]
+    },
+    {
+      n: '3', title: 'Продукты и маркировки',
+      items: [
+        { id: '3.1', text: 'Все продукты имеют актуальные сроки годности, просроченная продукция отсутствует в холодильниках, морозилках и в зоне приготовления, а также продукты не имеют признаков порчи, все товары соответствуют стандартам качества' },
+        { id: '3.2', text: 'На всех вскрытых продуктах стоят верные маркировки с указанием даты и времени' },
+        { id: '3.3', text: 'Отсутствуют признаки перемаркировки и авансовой маркировки продукции' },
+        { id: '3.4', text: 'Соблюдаются условия хранения, товарное соседство и принцип ротации продуктов (FIFO — первый пришёл, первый ушёл)' },
+        { id: '3.5', text: 'Холодильное оборудование поддерживает температуру в диапазоне +2…+6 °C' }
+      ]
+    },
+    {
+      n: '4', title: 'Химические и дезинфицирующие средства',
+      items: [
+        { id: '4.1', text: 'В наличии присутствуют только утверждённые химические и дезинфицирующие средства' },
+        { id: '4.2', text: 'Средства хранятся в соответствии с инструкциями, этикетки читаемы, сроки годности актуальны' },
+        { id: '4.3', text: 'Персонал владеет навыками правильного приготовления дезинфицирующих растворов согласно регламенту' }
+      ]
+    },
+    {
+      n: '5', title: 'Станция Роллы',
+      items: [
+        { id: '5.1', text: 'Рис готовится по стандарту: соблюдена технология приготовления' },
+        { id: '5.2', text: 'Лосось разделывается по стандарту: нарезка соответствует нормативам по толщине и весу' },
+        { id: '5.3', text: 'Угорь разделывается по стандарту: нарезка соответствует нормативам по толщине и весу' },
+        { id: '5.4', text: 'Все полуфабрикаты (кроме лосося и угря) готовятся по стандарту: соблюдены рецептуры, подтверждено бракеражом' },
+        { id: '5.5', text: 'Роллы на витрине приготовлены по стандарту: форма правильная, состав соответствует рецептуре, начинка расположена в центре, отсутствуют хвосты, роллы не разваливаются' },
+        { id: '5.6', text: 'Роллы на витрине соответствуют стандарту по весу: итоговый вес в норме, нарезка равномерная, выкладка в контейнер выполнена правильно' },
+        { id: '5.7', text: 'Япо-Буррито на витрине приготовлены по стандарту, соответствуют весу: форма правильная, состав соответствует рецептуре, начинка в центре, отсутствуют хвосты, продукт не разваливается, итоговый вес в норме, срез выполнен под 45 градусов, края не отрезаны' },
+        { id: '5.8', text: 'Онигири на витрине приготовлены по стандарту и соответствуют весу: полуфабрикат и состав соответствуют рецептуре, начинка расположена в центре, продукт не разваливается, итоговый вес в норме, упаковка выполнена верно' },
+        { id: '5.9', text: 'Соблюдается правило поэтапного накрытия витрины: не более 10 позиций одновременно, продукт не хранится более 30 минут при комнатной температуре' },
+        { id: '5.10', text: 'У поваров присутствуют теоретические знания по составам, технологии приготовления и срокам годности всех продуктов на станции роллы (подтверждено опросом)' }
+      ]
+    },
+    {
+      n: '6', title: 'Станция Пиццы',
+      items: [
+        { id: '6.1', text: 'Тесто готовится по стандарту: соблюдена технология замеса и расстойки, подтверждено органолептическим контролем' },
+        { id: '6.2', text: 'Все полуфабрикаты (кроме соуса и теста) готовятся по стандарту: соблюдены рецептуры, подтверждено бракеражом' },
+        { id: '6.3', text: 'Пицца на витрине приготовлена по стандарту: форма правильная, состав соответствует рецептуре, начинка равномерно распределена, края не более 1,5 см, соус прикрыт, начинка отсутствует на краях, тесто равномерно раскатано' },
+        { id: '6.4', text: 'Пицца на витрине соответствует стандарту по весу и внешнему виду: вес кусочков в норме, нарезка равномерная, цвет теста правильный, внешний вид соответствует стандартам' }
+      ]
+    },
+    {
+      n: '7', title: 'Инвентарь',
+      items: [
+        { id: '7.1', text: 'Инвентарь используется в строгом соответствии с цветовой кодировкой: доски, контейнеры и инструменты применяются по назначению, контейнеры без сколов и трещин' },
+        { id: '7.2', text: 'Посуда чистая, не имеет повреждений и хранится в соответствии с санитарными нормами' }
+      ]
+    },
+    {
+      n: '8', title: 'Дефростация и температурные режимы',
+      items: [
+        { id: '8.1', text: 'Соблюдаются сроки и температурные режимы при дефростации продукции в соответствии с регламентом' },
+        { id: '8.2', text: 'Продукция хранится в специальных ёмкостях под крышкой или плёнкой с маркировками вскрытия' }
+      ]
+    },
+    {
+      n: '9', title: 'Накрытие',
+      items: [
+        { id: '9.1', text: 'На точке распечатан план продаж и используется (часовик)' },
+        { id: '9.2', text: 'Продукция выставлена на витрине с корректными ценниками, соответствующими актуальным ценам, витрина не переполнена и не пустая, в наличии роллы, палочки, соус, имбирь, этикетки, контейнеры' },
+        { id: '9.3', text: 'Просроченный продукт, перемаркированный продукт или продукт без отмеченного срока годности отсутствует на витрине' }
+      ]
+    }
+  ];
+
+  /* ===================== УТИЛИТЫ ===================== */
+  const LS_KEY = 'kok-tsp-checklist-v1';
+  const LS_TO = 'kok-tsp-recipient';
+
+  const $ = (sel, root) => (root || document).querySelector(sel);
+  const $$ = (sel, root) => Array.prototype.slice.call((root || document).querySelectorAll(sel));
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const pad = (n) => (n < 10 ? '0' + n : '' + n);
+
+  function todayISO() {
+    const d = new Date();
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+  function nowHM() {
+    const d = new Date();
+    return pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+  function ruDate(iso) {
+    if (!iso) return '—';
+    const p = String(iso).split('-');
+    return p.length === 3 ? p[2] + '.' + p[1] + '.' + p[0] : iso;
+  }
+  function idList(arr, max) {
+    const ids = arr.map(function (i) { return i.id; });
+    if (ids.length <= max) return ids.join(', ');
+    return ids.slice(0, max).join(', ') + ' и ещё ' + (ids.length - max);
+  }
+
+  function todayRu() {
+    const d = new Date();
+    return pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + d.getFullYear();
+  }
+
+  const store = {
+    get() { try { return JSON.parse(localStorage.getItem(LS_KEY) || 'null'); } catch (e) { return null; } },
+    set(v) { try { localStorage.setItem(LS_KEY, JSON.stringify(v)); return true; } catch (e) { return false; } },
+    clear() { try { localStorage.removeItem(LS_KEY); } catch (e) {} }
+  };
+  const storeTo = {
+    get() { try { return localStorage.getItem(LS_TO) || ''; } catch (e) { return ''; } },
+    set(v) { try { localStorage.setItem(LS_TO, v); } catch (e) {} }
+  };
+
+  /* ===================== СОСТОЯНИЕ ===================== */
+  const state = {
+    meta: { date: '', time: '', point: '', tsp: '', staff: '', comment: '' },
+    answers: {} // id -> { v: 'yes' | 'no' | 'na', c: 'комментарий' }
+  };
+
+  function allItems() {
+    const out = [];
+    SECTIONS.forEach(function (sec) {
+      sec.items.forEach(function (it) {
+        out.push({ id: it.id, text: it.text, sec: sec.n, secTitle: sec.title });
+      });
+    });
+    return out;
+  }
+
+  function secStats(sec) {
+    const st = { yes: 0, no: 0, na: 0, blank: 0, total: sec.items.length };
+    sec.items.forEach(function (it) {
+      const a = state.answers[it.id];
+      if (!a || !a.v) st.blank++;
+      else if (a.v === 'yes') st.yes++;
+      else if (a.v === 'no') st.no++;
+      else st.na++;
+    });
+    return st;
+  }
+
+  function stats() {
+    let yes = 0, no = 0, na = 0, blank = 0;
+    allItems().forEach(function (it) {
+      const a = state.answers[it.id];
+      if (!a || !a.v) blank++;
+      else if (a.v === 'yes') yes++;
+      else if (a.v === 'no') no++;
+      else na++;
+    });
+    const total = yes + no + na + blank;
+    const scored = yes + no;
+    const pct = scored ? Math.round((yes / scored) * 100) : 0;
+    return { yes: yes, no: no, na: na, blank: blank, total: total, scored: scored, pct: pct };
+  }
+
+  /* ===================== РЕНДЕР ===================== */
+  function itemHTML(it) {
+    return '' +
+      '<div class="item" data-id="' + it.id + '">' +
+        '<div class="item-text">' +
+          '<span class="num">' + it.id + '</span>' +
+          '<span class="txt">' + esc(it.text) + '</span>' +
+        '</div>' +
+        '<div class="row2">' +
+          '<div class="choices" role="radiogroup" aria-label="Пункт ' + it.id + '">' +
+            '<label class="ch yes"><input type="radio" name="q' + it.id + '" value="yes"><span>Да</span></label>' +
+            '<label class="ch no"><input type="radio" name="q' + it.id + '" value="no"><span>Нет</span></label>' +
+            '<label class="ch na"><input type="radio" name="q' + it.id + '" value="na"><span>Н/А</span></label>' +
+          '</div>' +
+          '<button type="button" class="cmt-btn" data-cmt="' + it.id + '" aria-expanded="false">Комментарий</button>' +
+        '</div>' +
+        '<div class="cmt" hidden><textarea rows="2" data-cmtarea="' + it.id + '" placeholder="Что именно не так по пункту ' + it.id + '"></textarea></div>' +
+      '</div>';
+  }
+
+  function renderSections() {
+    const host = $('#sections');
+    host.innerHTML = SECTIONS.map(function (sec) {
+      return '' +
+        '<section class="card sec" data-sec="' + sec.n + '">' +
+          '<div class="sec-head">' +
+            '<span class="sec-num">' + sec.n + '</span>' +
+            '<h2>' + esc(sec.title) + '</h2>' +
+            '<span class="sec-stat" data-secstat="' + sec.n + '"></span>' +
+          '</div>' +
+          sec.items.map(itemHTML).join('') +
+        '</section>';
+    }).join('');
+    renderSecNav();
+  }
+
+  function renderSecNav() {
+    $('#secnav').innerHTML = SECTIONS.map(function (sec) {
+      return '<button type="button" data-jump="' + sec.n + '" aria-label="Раздел ' + sec.n + ': ' + esc(sec.title) + '" title="' +
+        sec.n + '. ' + esc(sec.title) + '">' + sec.n + '</button>';
+    }).join('');
+  }
+
+  function renderMetaValues() {
+    $('#m-point').value = state.meta.point || '';
+    $('#m-date').value = state.meta.date || '';
+    $('#m-time').value = state.meta.time || '';
+    $('#m-tsp').value = state.meta.tsp || '';
+    $('#m-staff').value = state.meta.staff || '';
+    $('#m-comment').value = state.meta.comment || '';
+  }
+
+  function renderRecipients() {
+    const list = $('#toList');
+    list.innerHTML = (CONFIG.recipients || []).map(function (r) {
+      return '<option value="' + esc(r) + '"></option>';
+    }).join('');
+    const saved = storeTo.get();
+    $('#to').value = saved || (CONFIG.recipients && CONFIG.recipients[0]) || '';
+  }
+
+  function setCmtBtn(itemEl, has) {
+    if (!itemEl) return;
+    const btn = $('.cmt-btn', itemEl);
+    if (!btn) return;
+    btn.classList.toggle('has', !!has);
+    btn.textContent = has ? 'Комментарий •' : 'Комментарий';
+  }
+
+  function applyStateToUI() {
+    allItems().forEach(function (it) {
+      const a = state.answers[it.id];
+      if (!a) return;
+      const itemEl = $('.item[data-id="' + it.id + '"]');
+      if (!itemEl) return;
+      if (a.v) {
+        const radio = $('input[name="q' + it.id + '"][value="' + a.v + '"]', itemEl);
+        if (radio) {
+          radio.checked = true;
+          const lab = radio.closest('.ch');
+          if (lab) lab.classList.add('on');
+        }
+        itemEl.setAttribute('data-v', a.v);
+      }
+      if (a.c) {
+        const ta = $('textarea[data-cmtarea="' + it.id + '"]');
+        if (ta) { ta.value = a.c; ta.closest('.cmt').hidden = false; }
+        setCmtBtn(itemEl, true);
+      }
+    });
+  }
+
+  /* ===================== СЧЁТЧИКИ ===================== */
+  function updateHeader() {
+    const s = stats();
+    $('#chipYes').textContent = s.yes;
+    $('#chipNo').textContent = s.no;
+    $('#chipNa').textContent = s.na;
+    $('#chipBlank').textContent = s.blank;
+    $('#scoreVal').textContent = s.pct + '%';
+    $('#scoreVal').style.opacity = s.scored ? '1' : '.5';
+    const filled = s.yes + s.no + s.na;
+    $('#barFill').style.width = (s.total ? Math.round((filled / s.total) * 100) : 0) + '%';
+    $('#subline').textContent = filled + ' из ' + s.total + ' пунктов заполнено';
+  }
+
+  function updateSectionStats() {
+    SECTIONS.forEach(function (sec) {
+      const st = secStats(sec);
+      const el = $('[data-secstat="' + sec.n + '"]');
+      if (!el) return;
+      el.className = 'sec-stat' + (st.no ? ' bad' : (st.blank === 0 ? ' good' : ''));
+      let txt = 'Да ' + st.yes + '/' + sec.items.length;
+      if (st.no) txt += ' · Нет ' + st.no;
+      el.textContent = txt;
+
+      const jump = $('[data-jump="' + sec.n + '"]');
+      if (jump) {
+        jump.classList.toggle('fail', st.no > 0);
+        jump.classList.toggle('done', st.no === 0 && st.blank === 0);
+      }
+    });
+  }
+
+  function renderIssues() {
+    const items = allItems();
+    const fails = items.filter(function (i) { return (state.answers[i.id] || {}).v === 'no'; });
+    const nas = items.filter(function (i) { return (state.answers[i.id] || {}).v === 'na'; });
+    const blanks = items.filter(function (i) { return !(state.answers[i.id] || {}).v; });
+
+    const count = $('#issueCount');
+    count.textContent = fails.length ? 'Нет: ' + fails.length : 'нет замечаний';
+    count.className = 'sec-stat ' + (fails.length ? 'bad' : 'good');
+
+    let html = '';
+    if (fails.length) {
+      html += '<ul class="fail-list">' + fails.map(function (i) {
+        const c = ((state.answers[i.id] || {}).c || '').trim();
+        return '<li><b>' + i.id + '</b> ' + esc(i.text) +
+          (c ? '<div class="cmt-view">' + esc(c) + '</div>' : '') + '</li>';
+      }).join('') + '</ul>';
+    } else {
+      html += '<p class="ok-line">Пунктов с отметкой «Нет» нет.</p>';
+    }
+    const bits = [];
+    if (nas.length) bits.push('Н/А: ' + idList(nas, 12));
+    if (blanks.length) bits.push('Без ответа: ' + idList(blanks, 12));
+    if (bits.length) html += '<p class="meta-line">' + bits.join(' · ') + '</p>';
+
+    $('#issues').innerHTML = html;
+  }
+
+  function updateAll() {
+    updateHeader();
+    updateSectionStats();
+    renderIssues();
+  }
+
+  /* ===================== ОТЧЁТЫ ===================== */
+  function metaLines() {
+    const m = state.meta;
+    return [
+      'Точка: ' + (m.point.trim() || '—'),
+      'Дата: ' + ruDate(m.date) + (m.time ? ', ' + m.time : ''),
+      'ТШП: ' + (m.tsp.trim() || '—'),
+      'Повар/менеджер точки: ' + (m.staff.trim() || '—')
+    ];
+  }
+
+  function buildEmailBody() {
+    const s = stats();
+    const m = state.meta;
+    const L = [];
+    L.push('ЧЕК-ЛИСТ: ВИЗИТ ТШП В КОК');
+    L.push('');
+    L.push.apply(L, metaLines());
+    L.push('');
+    L.push('ИТОГ: Да ' + s.yes + ' · Нет ' + s.no + ' · Н/А ' + s.na + ' · Без ответа ' + s.blank);
+    L.push('Соответствие: ' + s.pct + '% (Да ' + s.yes + ' из ' + s.scored + ' оценённых)');
+    L.push('');
+    L.push('РАЗДЕЛЫ (Да/Нет/Н/А):');
+    L.push(SECTIONS.map(function (sec) {
+      const st = secStats(sec);
+      return sec.n + ': ' + st.yes + '/' + st.no + '/' + st.na + (st.blank ? ' (без отв. ' + st.blank + ')' : '');
+    }).join(' · '));
+
+    const items = allItems();
+    const fails = items.filter(function (i) { return (state.answers[i.id] || {}).v === 'no'; });
+    const nas = items.filter(function (i) { return (state.answers[i.id] || {}).v === 'na'; });
+    const blanks = items.filter(function (i) { return !(state.answers[i.id] || {}).v; });
+
+    L.push('');
+    L.push(fails.length ? 'ЗАМЕЧАНИЯ (Нет):' : 'ЗАМЕЧАНИЯ: нет');
+    fails.forEach(function (i) {
+      const c = ((state.answers[i.id] || {}).c || '').trim();
+      L.push('• ' + i.id + ' ' + i.text + (c ? ' — ' + c : ''));
+    });
+    if (nas.length) { L.push(''); L.push('Н/А: ' + idList(nas, 20)); }
+    if (blanks.length) { L.push(''); L.push('Без ответа: ' + idList(blanks, 20)); }
+    if (m.comment.trim()) { L.push(''); L.push('Комментарий ТШП: ' + m.comment.trim()); }
+    L.push('');
+    L.push('Отчёт сформирован: ' + todayRu() + ' ' + nowHM() + ' · чек-лист v' + CONFIG.version);
+    return L.join('\r\n');
+  }
+
+  function buildFullReport() {
+    const s = stats();
+    const m = state.meta;
+    const L = [];
+    L.push('# ' + CONFIG.title);
+    L.push('');
+    L.push('- **Точка:** ' + (m.point.trim() || '—'));
+    L.push('- **Дата:** ' + ruDate(m.date) + (m.time ? ', ' + m.time : ''));
+    L.push('- **ТШП:** ' + (m.tsp.trim() || '—'));
+    L.push('- **Повар/менеджер точки:** ' + (m.staff.trim() || '—'));
+    L.push('');
+    L.push('**Итог:** Да ' + s.yes + ' · Нет ' + s.no + ' · Н/А ' + s.na + ' · Без ответа ' + s.blank);
+    L.push('');
+    L.push('**Соответствие:** ' + s.pct + '% (' + s.yes + ' из ' + s.scored + ' оценённых)');
+    L.push('');
+    SECTIONS.forEach(function (sec) {
+      L.push('## ' + sec.n + '. ' + sec.title);
+      L.push('');
+      sec.items.forEach(function (it) {
+        const a = state.answers[it.id] || {};
+        const mark = a.v === 'yes' ? 'Да' : a.v === 'no' ? '**Нет**' : a.v === 'na' ? 'Н/А' : '—';
+        let row = '- [' + mark + '] ' + it.id + ' ' + it.text;
+        if (a.c && a.c.trim()) row += '  \n  > ' + a.c.trim().replace(/\s*\n\s*/g, ' ');
+        L.push(row);
+      });
+      L.push('');
+    });
+    if (m.comment.trim()) {
+      L.push('## Комментарий ТШП');
+      L.push('');
+      L.push(m.comment.trim());
+      L.push('');
+    }
+    L.push('---');
+    L.push('Сформировано: ' + todayRu() + ' ' + nowHM() + ' · чек-лист v' + CONFIG.version);
+    return L.join('\n');
+  }
+
+  /* ===================== ОТПРАВКА ===================== */
+  const DEST = {
+    mail: { label: 'Отправить на почту', hint: 'Откроется почтовый клиент (Mail, Outlook, Gmail) с готовым письмом. Адрес получателя — в поле «Кому».' },
+    copy: { label: 'Скопировать отчёт', hint: 'Полный текст чек-листа уйдёт в буфер обмена — вставьте его в письмо, мессенджер или отчёт.' },
+    download: { label: 'Скачать файл', hint: 'Файл .md с полным чек-листом: удобно приложить к письму или загрузить в чат.' },
+    print: { label: 'Печать / PDF', hint: 'Печать или сохранение в PDF средствами браузера (в диалоге печати выберите «Сохранить как PDF»).' }
+  };
+
+  function updateSendUI() {
+    const d = $('#dest').value;
+    const cfg = DEST[d] || DEST.mail;
+    $('#sendBtn').textContent = cfg.label;
+    $('#sendHint').textContent = cfg.hint;
+    $('#toWrap').style.display = d === 'mail' ? '' : 'none';
+  }
+
+  function setStatus(msg, type) {
+    const el = $('#sendStatus');
+    el.textContent = msg || '';
+    el.className = 'status' + (type ? ' ' + type : '');
+  }
+
+  let toastTimer = null;
+  function toast(msg) {
+    const el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2400);
+  }
+
+  function safeName(s) {
+    return String(s || '').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'точка';
+  }
+
+  function download(text, filename) {
+    try {
+      const blob = new Blob([text], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 3000);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  async function copyText(text) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (e) { /* ниже резервный способ */ }
+    const out = $('#out');
+    $('#outWrap').hidden = false;
+    out.value = text;
+    out.focus();
+    out.select();
+    try { return document.execCommand('copy'); } catch (e) { return false; }
+  }
+
+  async function onSend() {
+    const dest = $('#dest').value;
+    const s = stats();
+
+    if (!state.meta.point.trim()) {
+      if (!confirm('Поле «Точка» не заполнено. Отправить отчёт без него?')) {
+        $('#m-point').focus();
+        return;
+      }
+    }
+    if (s.blank > 0) {
+      if (!confirm('Без ответа осталось пунктов: ' + s.blank + '. Отправить как есть?')) return;
+    }
+
+    if (dest === 'mail') {
+      const rawTo = ($('#to').value || '').trim();
+      const list = rawTo.split(/[;,\s]+/).filter(Boolean);
+      const bad = list.filter(function (a) { return !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a); });
+      if (!list.length || bad.length) {
+        setStatus(bad.length
+          ? 'Проверьте адрес: ' + bad.join(', ')
+          : 'Укажите адрес почты в поле «Кому».', 'warn');
+        $('#to').focus();
+        return;
+      }
+      storeTo.set(list.join(', '));
+      const first = list[0];
+
+      const subject = CONFIG.title + ' — ' + (state.meta.point.trim() || 'точка') + ' — ' + ruDate(state.meta.date);
+      const body = buildEmailBody();
+
+      if (CONFIG.endpoint) {
+        setStatus('Отправляю на сервер…', '');
+        try {
+          const res = await fetch(CONFIG.endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({ _subject: subject, email: first, message: body })
+          });
+          if (res.ok) {
+            setStatus('Отчёт отправлен на ' + list.join(', ') + '.', 'ok');
+            toast('Отчёт отправлен');
+            return;
+          }
+          setStatus('Сервер ответил ошибкой ' + res.status + '. Открываю почтовый клиент…', 'warn');
+        } catch (e) {
+          setStatus('Сервер недоступен. Открываю почтовый клиент…', 'warn');
+        }
+      }
+
+      const url = 'mailto:' + list.map(encodeURIComponent).join(',') +
+        '?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(body);
+
+      window.location.href = url;
+      setStatus('Открываю почтовый клиент. Если письмо не появилось или текст обрезался — используйте «Показать текст», «Скопировать» или «Скачать файл».', 'ok');
+      if (url.length > 8000) toast('Письмо очень длинное: надёжнее «Скачать файл» и приложить его к письму');
+      return;
+    }
+
+    if (dest === 'copy') {
+      const ok = await copyText(buildFullReport());
+      setStatus(ok ? 'Текст отчёта скопирован в буфер обмена.' : 'Автокопирование недоступно — выделите текст в поле ниже и нажмите Ctrl+C.', ok ? 'ok' : 'warn');
+      toast(ok ? 'Скопировано' : 'Скопируйте вручную');
+      return;
+    }
+
+    if (dest === 'download') {
+      const name = 'Визит-ТШП-КОК_' + ruDate(state.meta.date).replace(/\./g, '-') + '_' + safeName(state.meta.point) + '.md';
+      const ok = download(buildFullReport(), name);
+      setStatus(ok ? 'Файл сохранён: ' + name : 'Браузер заблокировал скачивание — откройте страницу в отдельной вкладке.', ok ? 'ok' : 'warn');
+      toast(ok ? 'Файл сохранён' : 'Скачивание заблокировано');
+      return;
+    }
+
+    if (dest === 'print') {
+      window.print();
+    }
+  }
+
+  /* ===================== АВТОСОХРАНЕНИЕ ===================== */
+  let saveTimer = null;
+  function scheduleSave() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(saveNow, 400);
+  }
+  function saveNow() {
+    const ok = store.set(state);
+    const el = $('#savedNote');
+    if (el) el.textContent = ok ? 'Черновик сохранён в этом браузере · ' + nowHM() : 'Автосохранение недоступно (режим приватного окна)';
+  }
+
+  /* ===================== СОБЫТИЯ ===================== */
+  function bind() {
+    const metaMap = { 'm-point': 'point', 'm-date': 'date', 'm-time': 'time', 'm-tsp': 'tsp', 'm-staff': 'staff', 'm-comment': 'comment' };
+    Object.keys(metaMap).forEach(function (id) {
+      const el = document.getElementById(id);
+      el.addEventListener('input', function () {
+        state.meta[metaMap[id]] = el.value;
+        updateAll();
+        scheduleSave();
+      });
+    });
+
+    $('#sections').addEventListener('change', function (e) {
+      const input = e.target;
+      if (!input || input.type !== 'radio') return;
+      const itemEl = input.closest('.item');
+      if (!itemEl) return;
+      const id = itemEl.getAttribute('data-id');
+      const v = input.value;
+
+      if (!state.answers[id]) state.answers[id] = { v: '', c: '' };
+      state.answers[id].v = v;
+      itemEl.setAttribute('data-v', v);
+
+      $$('.ch', itemEl).forEach(function (l) { l.classList.remove('on'); });
+      const lab = input.closest('.ch');
+      if (lab) lab.classList.add('on');
+
+      if (v === 'no') {
+        const box = $('.cmt', itemEl);
+        if (box && box.hidden) {
+          box.hidden = false;
+          const btn = $('.cmt-btn', itemEl);
+          if (btn) btn.setAttribute('aria-expanded', 'true');
+        }
+      }
+
+      updateAll();
+      scheduleSave();
+    });
+
+    $('#sections').addEventListener('input', function (e) {
+      const ta = e.target;
+      if (!ta || !ta.matches || !ta.matches('textarea[data-cmtarea]')) return;
+      const id = ta.getAttribute('data-cmtarea');
+      if (!state.answers[id]) state.answers[id] = { v: '', c: '' };
+      state.answers[id].c = ta.value;
+      setCmtBtn(ta.closest('.item'), ta.value.trim() !== '');
+      updateAll();
+      scheduleSave();
+    });
+
+    $('#sections').addEventListener('click', function (e) {
+      const btn = e.target.closest ? e.target.closest('.cmt-btn') : null;
+      if (!btn) return;
+      const itemEl = btn.closest('.item');
+      const box = $('.cmt', itemEl);
+      if (!box) return;
+      box.hidden = !box.hidden;
+      btn.setAttribute('aria-expanded', String(!box.hidden));
+      if (!box.hidden) {
+        const ta = $('textarea', box);
+        if (ta) ta.focus();
+      }
+    });
+
+    $('#secnav').addEventListener('click', function (e) {
+      const btn = e.target.closest ? e.target.closest('[data-jump]') : null;
+      if (!btn) return;
+      const sec = $('.sec[data-sec="' + btn.getAttribute('data-jump') + '"]');
+      if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    $('#dest').addEventListener('change', updateSendUI);
+
+    $('#sendBtn').addEventListener('click', function () {
+      onSend().catch(function (err) {
+        setStatus('Ошибка: ' + (err && err.message ? err.message : 'не удалось отправить'), 'warn');
+      });
+    });
+
+    $('#showBtn').addEventListener('click', function () {
+      const wrap = $('#outWrap');
+      wrap.hidden = !wrap.hidden;
+      if (!wrap.hidden) {
+        $('#out').value = buildFullReport();
+        $('#out').focus();
+      }
+    });
+
+    $('#to').addEventListener('change', function () { storeTo.set($('#to').value.trim()); });
+
+    $('#resetBtn').addEventListener('click', function () {
+      if (!confirm('Очистить все ответы и данные визита? Действие необратимо.')) return;
+      store.clear();
+      state.meta = { date: todayISO(), time: nowHM(), point: '', tsp: '', staff: '', comment: '' };
+      state.answers = {};
+      $$('input[type="radio"]').forEach(function (r) { r.checked = false; });
+      $$('.ch').forEach(function (l) { l.classList.remove('on'); });
+      $$('.item').forEach(function (i) { i.removeAttribute('data-v'); });
+      $$('.cmt').forEach(function (c) { c.hidden = true; });
+      $$('textarea[data-cmtarea]').forEach(function (t) { t.value = ''; });
+      $$('.cmt-btn').forEach(function (b) {
+        b.classList.remove('has');
+        b.textContent = 'Комментарий';
+        b.setAttribute('aria-expanded', 'false');
+      });
+      renderMetaValues();
+      $('#outWrap').hidden = true;
+      setStatus('', '');
+      updateAll();
+      saveNow();
+      toast('Чек-лист очищен');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    window.addEventListener('beforeunload', function () { store.set(state); });
+  }
+
+  /* ===================== СТАРТ ===================== */
+  function init() {
+    const saved = store.get();
+    if (saved && typeof saved === 'object') {
+      if (saved.meta) {
+        Object.keys(state.meta).forEach(function (k) {
+          if (typeof saved.meta[k] === 'string') state.meta[k] = saved.meta[k];
+        });
+      }
+      if (saved.answers && typeof saved.answers === 'object') state.answers = saved.answers;
+    }
+    if (!state.meta.date) state.meta.date = todayISO();
+    if (!state.meta.time) state.meta.time = nowHM();
+
+    renderSections();
+    renderMetaValues();
+    renderRecipients();
+    bind();
+    applyStateToUI();
+    updateSendUI();
+    updateAll();
+    $('#savedNote').textContent = saved ? 'Черновик восстановлен из этого браузера' : '';
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
